@@ -1,0 +1,382 @@
+Here’s a **refined, detailed, developer-ready version** of your planning sheet—focused on *deepening existing features only* and structured so you can directly build this in Replit using agentic AI systems.
+
+---
+
+# **Planning Sheet – EXP Share**
+
+## **Name:**
+
+**EXP Share**
+
+---
+
+## **Description (Refined + Technical)**
+
+EXP Share is an **AI-powered collectibles intelligence platform** designed for both **investors (collectors)** and **vendors (sellers)**.
+
+It unifies:
+
+* **Real-time and historical pricing (eBay + TCG data)**
+* **Portfolio tracking**
+* **Image-based card recognition**
+* **Market trend detection using derivatives (rate of price change)**
+
+The platform uses **agentic AI pipelines** (multi-step autonomous workflows) to:
+
+1. Continuously gather and clean market data
+2. Analyze pricing trends and volatility
+3. Identify high-growth and undervalued cards
+4. Recommend actionable decisions (buy, sell, grade)
+
+---
+
+# **Competition Analysis (Refined)**
+
+### **1. TCGPlayer**
+
+**What they do:**
+
+* Price listings
+* Market price aggregation
+
+**Weaknesses:**
+
+* Poor visualization (no intelligent graphs)
+* No true “last sold vs trend” modeling
+* No predictive insights
+
+**Our Advantage:**
+
+* AI-generated **trend graphs (smoothed + derivative-based)**
+* Separate **“sold vs listed” price curves**
+* Volatility + momentum indicators
+
+---
+
+### **2. Collectr**
+
+**What they do:**
+
+* Portfolio tracking
+* Collection value
+
+**Weaknesses:**
+
+* No vendor tools
+* No pricing intelligence
+* Static value display
+
+**Our Advantage:**
+
+* Dynamic portfolio with:
+
+  * Real-time repricing
+  * Profit/loss tracking
+  * Sell recommendations
+* Vendor dashboard (inventory + pricing optimization)
+
+---
+
+### **3. Rare Candy**
+
+**What they do:**
+
+* Best-in-class card scanner
+
+**Weaknesses:**
+
+* Weak pricing system
+* No portfolio intelligence
+* No trend analysis
+
+**Our Advantage:**
+
+* Scanner + **instant AI valuation**
+* Condition estimation (edge wear, centering approximation)
+* Direct link to **live eBay listings**
+
+---
+
+# **Core System Architecture (Agentic AI Design)**
+
+Instead of one model, use **multiple AI agents**:
+
+### **1. Data Collection Agent**
+
+* Scrapes:
+
+  * eBay sold listings
+  * eBay active listings
+* Cleans:
+
+  * Removes outliers (fake prices, auctions with 1 bid)
+  * Standardizes card names
+
+---
+
+### **2. Pricing Intelligence Agent**
+
+* Builds:
+
+  * Time-series price data
+  * Moving averages
+  * Price volatility
+
+* Computes:
+
+  * **First derivative (price momentum)** → “Is it rising fast?”
+  * **Second derivative (acceleration)** → “Is hype increasing?”
+
+---
+
+### **3. Card Recognition Agent**
+
+* Input: image upload
+
+* Output:
+
+  * Card name
+  * Set
+  * Estimated condition
+
+* Pipeline:
+
+  * Image → feature extraction → classification
+  * Match against database
+
+---
+
+### **4. Recommendation Agent**
+
+* Combines:
+
+  * Market trends
+  * Price movements
+  * Condition
+
+* Outputs:
+
+  * “Buy”
+  * “Sell”
+  * “Grade”
+
+---
+
+### **5. Listing Matcher Agent**
+
+* Finds:
+
+  * Exact eBay listings
+* Filters:
+
+  * Best price
+  * Closest match (condition + edition)
+
+---
+
+# **Features (Deep Execution Detail)**
+
+## **1. AI Pricing Graph System**
+
+Each card has:
+
+* **Graph Layers:**
+
+  * Sold price history
+  * Current listings
+  * Moving average line
+
+* **Advanced Metrics:**
+
+  * Momentum (slope)
+  * Volatility bands
+  * Price spikes detection
+
+* **User View:**
+
+  * “This card is rising rapidly (+18% in 7 days)”
+  * “High volatility – risky investment”
+
+---
+
+## **2. Portfolio System (Investor Mode)**
+
+### **User Can:**
+
+* Add cards manually or via scan
+* Track:
+
+  * Total portfolio value
+  * Profit/loss
+  * Card-by-card performance
+
+### **AI Enhancements:**
+
+* Alerts:
+
+  * “This card is peaking → consider selling”
+  * “Undervalued compared to trend”
+
+* Portfolio breakdown:
+
+  * By set
+  * By rarity
+  * By growth rate
+
+---
+
+## **3. Vendor Dashboard (Seller Mode)**
+
+### **Inventory Management:**
+
+* Upload bulk cards
+* Auto-price suggestions
+
+### **Smart Pricing Engine:**
+
+* Suggests:
+
+  * Competitive price
+  * Undercut strategy
+  * Premium pricing if trend is rising
+
+### **Insights:**
+
+* “Top movers in your inventory”
+* “Cards losing value”
+
+---
+
+## **4. Image Scanner + Instant Insights**
+
+### **Flow:**
+
+1. Upload image
+2. AI identifies card
+3. System instantly shows:
+
+   * Market value
+   * Trend graph
+   * Suggested action
+
+### **Extra Detail:**
+
+* Condition estimation affects pricing range
+* Confidence score displayed
+
+---
+
+## **5. Market Movers System**
+
+### **Detection Logic:**
+
+* High first derivative → fast price growth
+* High second derivative → hype spike
+
+### **Outputs:**
+
+* “Top 10 rising cards today”
+* “Cards gaining momentum this week”
+
+---
+
+## **6. eBay Listing Integration**
+
+For each card:
+
+* Direct links to:
+
+  * Cheapest listing
+  * Most relevant listing
+  * Best condition match
+
+* Filters:
+
+  * Buy It Now
+  * Auction
+  * Graded vs raw
+
+---
+
+# **Customer / Market Analysis (Refined)**
+
+### **What Users Want (Core Insight):**
+
+They do NOT want more tools.
+They want **ONE tool that does everything perfectly.**
+
+---
+
+### **Pain Points Solved:**
+
+* Switching between apps
+* Bad pricing data
+* No clear buy/sell signals
+* Time wasted searching listings
+
+---
+
+### **Your Solution:**
+
+EXP Share becomes:
+
+> “Bloomberg Terminal for trading cards”
+
+---
+
+# **Replit Build Strategy (Practical)**
+
+### **Frontend**
+
+* React (dashboard style)
+* Components:
+
+  * Graph viewer
+  * Portfolio table
+  * Scanner upload
+
+---
+
+### **Backend**
+
+* Python (Flask / FastAPI)
+
+---
+
+### **Database**
+
+* Cards table
+* Price history table
+* User portfolio table
+
+---
+
+### **Agentic Workflow Example**
+
+When a user scans a card:
+
+1. Image → Recognition Agent
+2. → Pricing Agent fetches data
+3. → Trend Agent calculates derivatives
+4. → Recommendation Agent outputs decision
+5. → Listing Agent attaches eBay links
+
+---
+
+# **Final Positioning**
+
+EXP Share is not just an app.
+
+It is:
+
+* A **decision engine**
+* A **market analyzer**
+* A **portfolio optimizer**
+
+---
+
+If you want next step, I can:
+
+* Turn this into a **Replit project structure + starter code**
+* Or design your **UI (dashboard screens)**
+* Or help you pitch this for competitions / investors

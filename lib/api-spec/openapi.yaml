@@ -1,0 +1,1008 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: EXP Share - AI Collectibles Intelligence Platform API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: cards
+    description: Card catalog and search
+  - name: prices
+    description: Price history and market data
+  - name: portfolio
+    description: User portfolio management
+  - name: market
+    description: Market movers and trends
+  - name: scanner
+    description: AI card recognition
+  - name: vendor
+    description: Vendor inventory and pricing
+  - name: Auth
+    description: Browser authentication endpoints.
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /cards:
+    get:
+      operationId: listCards
+      tags: [cards]
+      summary: List all cards with optional search/filter
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: set
+          in: query
+          schema:
+            type: string
+        - name: rarity
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: number
+        - name: offset
+          in: query
+          schema:
+            type: number
+      responses:
+        "200":
+          description: List of cards
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardListResponse"
+
+  /cards/{id}:
+    get:
+      operationId: getCard
+      tags: [cards]
+      summary: Get card by ID with pricing and trend data
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Card detail with price history
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardDetail"
+        "404":
+          description: Card not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /prices/{cardId}/history:
+    get:
+      operationId: getPriceHistory
+      tags: [prices]
+      summary: Get price history for a card
+      parameters:
+        - name: cardId
+          in: path
+          required: true
+          schema:
+            type: number
+        - name: days
+          in: query
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Price history with trend metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PriceHistoryResponse"
+
+  /market/movers:
+    get:
+      operationId: getMarketMovers
+      tags: [market]
+      summary: Get top rising and falling cards
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Market movers
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MarketMoversResponse"
+
+  /market/summary:
+    get:
+      operationId: getMarketSummary
+      tags: [market]
+      summary: Get overall market summary stats
+      responses:
+        "200":
+          description: Market summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MarketSummary"
+
+  /portfolio:
+    get:
+      operationId: getPortfolio
+      tags: [portfolio]
+      summary: Get all portfolio items
+      responses:
+        "200":
+          description: Portfolio items
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PortfolioResponse"
+    post:
+      operationId: addToPortfolio
+      tags: [portfolio]
+      summary: Add a card to portfolio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddPortfolioItem"
+      responses:
+        "201":
+          description: Portfolio item created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PortfolioItem"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /portfolio/{id}:
+    put:
+      operationId: updatePortfolioItem
+      tags: [portfolio]
+      summary: Update portfolio item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePortfolioItem"
+      responses:
+        "200":
+          description: Updated portfolio item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PortfolioItem"
+    delete:
+      operationId: removeFromPortfolio
+      tags: [portfolio]
+      summary: Remove card from portfolio
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Removed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /scanner/identify:
+    post:
+      operationId: identifyCard
+      tags: [scanner]
+      summary: Identify a card from image description or name
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScanRequest"
+      responses:
+        "200":
+          description: Card identification result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScanResult"
+
+  /vendor/inventory:
+    get:
+      operationId: getVendorInventory
+      tags: [vendor]
+      summary: Get vendor inventory
+      responses:
+        "200":
+          description: Vendor inventory
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VendorInventoryResponse"
+    post:
+      operationId: addToInventory
+      tags: [vendor]
+      summary: Add card to vendor inventory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddInventoryItem"
+      responses:
+        "201":
+          description: Inventory item created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryItem"
+
+  /vendor/inventory/{id}:
+    put:
+      operationId: updateInventoryItem
+      tags: [vendor]
+      summary: Update inventory item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateInventoryItem"
+      responses:
+        "200":
+          description: Updated inventory item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryItem"
+    delete:
+      operationId: removeFromInventory
+      tags: [vendor]
+      summary: Remove from inventory
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Removed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /vendor/pricing-suggestions:
+    get:
+      operationId: getVendorPricingSuggestions
+      tags: [vendor]
+      summary: Get AI pricing suggestions for vendor inventory
+      responses:
+        "200":
+          description: Pricing suggestions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PricingSuggestionsResponse"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+        - message
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success
+        - message
+
+    Card:
+      type: object
+      properties:
+        id:
+          type: number
+        name:
+          type: string
+        set:
+          type: string
+        setCode:
+          type: string
+        number:
+          type: string
+        rarity:
+          type: string
+        type:
+          type: string
+        imageUrl:
+          type: string
+          nullable: true
+        currentPrice:
+          type: number
+        priceChange7d:
+          type: number
+        priceChange30d:
+          type: number
+        momentum:
+          type: number
+        volatility:
+          type: number
+        recommendation:
+          type: string
+          enum: [buy, sell, hold, grade]
+        ebayListingUrl:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - set
+        - setCode
+        - number
+        - rarity
+        - type
+        - currentPrice
+        - priceChange7d
+        - priceChange30d
+        - momentum
+        - volatility
+        - recommendation
+        - createdAt
+
+    CardListResponse:
+      type: object
+      properties:
+        cards:
+          type: array
+          items:
+            $ref: "#/components/schemas/Card"
+        total:
+          type: number
+        limit:
+          type: number
+        offset:
+          type: number
+      required:
+        - cards
+        - total
+        - limit
+        - offset
+
+    PricePoint:
+      type: object
+      properties:
+        date:
+          type: string
+        soldPrice:
+          type: number
+        listedPrice:
+          type: number
+        movingAverage:
+          type: number
+        volume:
+          type: number
+      required:
+        - date
+        - soldPrice
+        - listedPrice
+        - movingAverage
+        - volume
+
+    CardDetail:
+      type: object
+      properties:
+        card:
+          $ref: "#/components/schemas/Card"
+        priceHistory:
+          type: array
+          items:
+            $ref: "#/components/schemas/PricePoint"
+        ebayListings:
+          type: array
+          items:
+            $ref: "#/components/schemas/EbayListing"
+        analysis:
+          $ref: "#/components/schemas/CardAnalysis"
+      required:
+        - card
+        - priceHistory
+        - ebayListings
+        - analysis
+
+    CardAnalysis:
+      type: object
+      properties:
+        trend:
+          type: string
+        summary:
+          type: string
+        riskLevel:
+          type: string
+          enum: [low, medium, high]
+        momentum:
+          type: number
+        acceleration:
+          type: number
+        recommendation:
+          type: string
+          enum: [buy, sell, hold, grade]
+        reasoning:
+          type: string
+      required:
+        - trend
+        - summary
+        - riskLevel
+        - momentum
+        - acceleration
+        - recommendation
+        - reasoning
+
+    EbayListing:
+      type: object
+      properties:
+        title:
+          type: string
+        price:
+          type: number
+        condition:
+          type: string
+        listingType:
+          type: string
+          enum: [buy_it_now, auction, graded]
+        url:
+          type: string
+        imageUrl:
+          type: string
+          nullable: true
+        seller:
+          type: string
+        endTime:
+          type: string
+          nullable: true
+      required:
+        - title
+        - price
+        - condition
+        - listingType
+        - url
+        - seller
+
+    PriceHistoryResponse:
+      type: object
+      properties:
+        cardId:
+          type: number
+        cardName:
+          type: string
+        history:
+          type: array
+          items:
+            $ref: "#/components/schemas/PricePoint"
+        metrics:
+          $ref: "#/components/schemas/PriceMetrics"
+      required:
+        - cardId
+        - cardName
+        - history
+        - metrics
+
+    PriceMetrics:
+      type: object
+      properties:
+        currentPrice:
+          type: number
+        avgPrice7d:
+          type: number
+        avgPrice30d:
+          type: number
+        minPrice:
+          type: number
+        maxPrice:
+          type: number
+        momentum:
+          type: number
+        acceleration:
+          type: number
+        volatility:
+          type: number
+      required:
+        - currentPrice
+        - avgPrice7d
+        - avgPrice30d
+        - minPrice
+        - maxPrice
+        - momentum
+        - acceleration
+        - volatility
+
+    MarketMover:
+      type: object
+      properties:
+        card:
+          $ref: "#/components/schemas/Card"
+        changePercent:
+          type: number
+        changeAmount:
+          type: number
+        direction:
+          type: string
+          enum: [up, down]
+        momentum:
+          type: number
+        reason:
+          type: string
+      required:
+        - card
+        - changePercent
+        - changeAmount
+        - direction
+        - momentum
+        - reason
+
+    MarketMoversResponse:
+      type: object
+      properties:
+        rising:
+          type: array
+          items:
+            $ref: "#/components/schemas/MarketMover"
+        falling:
+          type: array
+          items:
+            $ref: "#/components/schemas/MarketMover"
+        generatedAt:
+          type: string
+      required:
+        - rising
+        - falling
+        - generatedAt
+
+    MarketSummary:
+      type: object
+      properties:
+        totalCards:
+          type: number
+        avgPriceChange7d:
+          type: number
+        topGainer:
+          $ref: "#/components/schemas/Card"
+        topLoser:
+          $ref: "#/components/schemas/Card"
+        marketSentiment:
+          type: string
+          enum: [bullish, bearish, neutral]
+        generatedAt:
+          type: string
+      required:
+        - totalCards
+        - avgPriceChange7d
+        - marketSentiment
+        - generatedAt
+
+    PortfolioItem:
+      type: object
+      properties:
+        id:
+          type: number
+        cardId:
+          type: number
+        card:
+          $ref: "#/components/schemas/Card"
+        quantity:
+          type: number
+        purchasePrice:
+          type: number
+        purchaseDate:
+          type: string
+        condition:
+          type: string
+        notes:
+          type: string
+          nullable: true
+        currentValue:
+          type: number
+        profitLoss:
+          type: number
+        profitLossPercent:
+          type: number
+        recommendation:
+          type: string
+          enum: [buy, sell, hold, grade]
+        createdAt:
+          type: string
+      required:
+        - id
+        - cardId
+        - card
+        - quantity
+        - purchasePrice
+        - purchaseDate
+        - condition
+        - currentValue
+        - profitLoss
+        - profitLossPercent
+        - recommendation
+        - createdAt
+
+    PortfolioResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/PortfolioItem"
+        totalValue:
+          type: number
+        totalCost:
+          type: number
+        totalProfitLoss:
+          type: number
+        totalProfitLossPercent:
+          type: number
+      required:
+        - items
+        - totalValue
+        - totalCost
+        - totalProfitLoss
+        - totalProfitLossPercent
+
+    AddPortfolioItem:
+      type: object
+      properties:
+        cardId:
+          type: number
+        quantity:
+          type: number
+        purchasePrice:
+          type: number
+        purchaseDate:
+          type: string
+        condition:
+          type: string
+        notes:
+          type: string
+          nullable: true
+      required:
+        - cardId
+        - quantity
+        - purchasePrice
+        - purchaseDate
+        - condition
+
+    UpdatePortfolioItem:
+      type: object
+      properties:
+        quantity:
+          type: number
+        purchasePrice:
+          type: number
+        condition:
+          type: string
+        notes:
+          type: string
+          nullable: true
+
+    ScanRequest:
+      type: object
+      properties:
+        cardName:
+          type: string
+        setName:
+          type: string
+          nullable: true
+        condition:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+      required:
+        - cardName
+
+    ScanResult:
+      type: object
+      properties:
+        identified:
+          type: boolean
+        confidence:
+          type: number
+        card:
+          $ref: "#/components/schemas/Card"
+          nullable: true
+        estimatedCondition:
+          type: string
+        estimatedValue:
+          type: number
+          nullable: true
+        recommendation:
+          type: string
+          enum: [buy, sell, hold, grade]
+        reasoning:
+          type: string
+        ebayListings:
+          type: array
+          items:
+            $ref: "#/components/schemas/EbayListing"
+      required:
+        - identified
+        - confidence
+        - estimatedCondition
+        - recommendation
+        - reasoning
+        - ebayListings
+
+    InventoryItem:
+      type: object
+      properties:
+        id:
+          type: number
+        cardId:
+          type: number
+        card:
+          $ref: "#/components/schemas/Card"
+        quantity:
+          type: number
+        costBasis:
+          type: number
+        listedPrice:
+          type: number
+        condition:
+          type: string
+        status:
+          type: string
+          enum: [active, sold, delisted]
+        suggestedPrice:
+          type: number
+        pricingStrategy:
+          type: string
+          enum: [competitive, undercut, premium]
+        notes:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+      required:
+        - id
+        - cardId
+        - card
+        - quantity
+        - costBasis
+        - listedPrice
+        - condition
+        - status
+        - suggestedPrice
+        - pricingStrategy
+        - createdAt
+
+    VendorInventoryResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/InventoryItem"
+        totalItems:
+          type: number
+        totalValue:
+          type: number
+        totalCostBasis:
+          type: number
+        projectedProfit:
+          type: number
+      required:
+        - items
+        - totalItems
+        - totalValue
+        - totalCostBasis
+        - projectedProfit
+
+    AddInventoryItem:
+      type: object
+      properties:
+        cardId:
+          type: number
+        quantity:
+          type: number
+        costBasis:
+          type: number
+        listedPrice:
+          type: number
+        condition:
+          type: string
+        notes:
+          type: string
+          nullable: true
+      required:
+        - cardId
+        - quantity
+        - costBasis
+        - listedPrice
+        - condition
+
+    UpdateInventoryItem:
+      type: object
+      properties:
+        quantity:
+          type: number
+        listedPrice:
+          type: number
+        condition:
+          type: string
+        status:
+          type: string
+          enum: [active, sold, delisted]
+        notes:
+          type: string
+          nullable: true
+
+    PricingSuggestion:
+      type: object
+      properties:
+        inventoryItemId:
+          type: number
+        card:
+          $ref: "#/components/schemas/Card"
+        currentListedPrice:
+          type: number
+        suggestedPrice:
+          type: number
+        strategy:
+          type: string
+          enum: [competitive, undercut, premium]
+        reasoning:
+          type: string
+        potentialProfit:
+          type: number
+      required:
+        - inventoryItemId
+        - card
+        - currentListedPrice
+        - suggestedPrice
+        - strategy
+        - reasoning
+        - potentialProfit
+
+    PricingSuggestionsResponse:
+      type: object
+      properties:
+        suggestions:
+          type: array
+          items:
+            $ref: "#/components/schemas/PricingSuggestion"
+        generatedAt:
+          type: string
+      required:
+        - suggestions
+        - generatedAt
+
+    AuthUser:
+      type: object
+      required: [id]
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+          nullable: true
+        firstName:
+          type: string
+          nullable: true
+        lastName:
+          type: string
+          nullable: true
+        profileImageUrl:
+          type: string
+          nullable: true
+
+    AuthUserEnvelope:
+      type: object
+      required: [user]
+      properties:
+        user:
+          oneOf:
+            - $ref: '#/components/schemas/AuthUser'
+            - type: 'null'
+
+    MobileTokenExchangeRequest:
+      type: object
+      required: [code, code_verifier, redirect_uri, state]
+      properties:
+        code:
+          type: string
+          minLength: 1
+        code_verifier:
+          type: string
+          minLength: 1
+        redirect_uri:
+          type: string
+          minLength: 1
+          format: uri
+        state:
+          type: string
+          minLength: 1
+        nonce:
+          type: string
+          minLength: 1
+
+    MobileTokenExchangeSuccess:
+      type: object
+      required: [token]
+      properties:
+        token:
+          type: string
+
+    LogoutSuccess:
+      type: object
+      required: [success]
+      properties:
+        success:
+          type: boolean

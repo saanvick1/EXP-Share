@@ -1,0 +1,16 @@
+packages:
+  "recharts": "For premium financial data visualization and price history charts"
+  "framer-motion": "For page transitions and micro-interactions"
+  "date-fns": "For date formatting in charts and tables"
+  "@hookform/resolvers": "For Zod form validation"
+  "react-hook-form": "For complex forms in portfolio and vendor pages"
+
+images:
+  - path: "artifacts/exp-share/public/images/hero-bg.png"
+    description: "Dark, moody abstract background with glowing neon green and blue geometric grid lines, resembling a high-tech financial terminal or futuristic data stream."
+    aspect_ratio: "16:9"
+
+notes:
+  - The app uses generated API hooks from @workspace/api-client-react
+  - Forms use Zod for validation to ensure types align with the OpenAPI spec
+  - Financial charts are built with Recharts
